@@ -1,0 +1,92 @@
+{
+  "theme": "dark",
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Inter",
+    "guidelines": "Use Outfit for all headings with tracking-tight. Do not use Inter for headings. Use Inter for body text with tracking-normal. Keep maximum heading size to text-6xl. Maintain strict hierarchy without skipping sizes.",
+    "notes": "Ensure text contrast meets APCA/WCAG standards against dark backgrounds."
+  },
+  "colors": {
+    "archetype": "Swiss & High-Contrast (Authority, Clarity, Truth) adapted with Elite Athleticism (Precision, Growth)",
+    "background": "#09090B",
+    "surface": "#18181B",
+    "border": "#27272A",
+    "primary_accent": "#10B981", 
+    "secondary_accent": "#F59E0B",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A1A1AA",
+    "guidelines": "Maintain a strict dark theme. Use Emerald Green (#10B981) for primary actions (Subscribe, Apply, Success) to denote career growth and trustworthiness. Use Amber/Yellow (#F59E0B) strictly for the 24h Free Trial urgency banner and countdown. FORBIDDEN: Generic purple gradients, full-screen colorful backgrounds, teal green."
+  },
+  "visual_enhancers": {
+    "surfaces": "Use 'Grid Borders' (The Technical Look) for the job board lists and dashboard cards to expose the skeleton with border-collapse and border-border/40. Use 'Crystal Glassmorphism' (backdrop-blur-xl bg-black/60 border-white/10) for sticky navigation.",
+    "effects": "Use subtle grain/noise overlay on the hero section to kill digital flatness. Hover states must lift cards (-translate-y-1) and increase border opacity.",
+    "illustrations": "Avoid generic 3D illustrations. Use high-contrast photography mixed with clean typography."
+  },
+  "component_rules": {
+    "buttons": "Pill-shaped or slightly rounded (rounded-md) with sharp interaction animations. Primary buttons must be solid Emerald. Secondary buttons should be transparent with 1px border and hover:bg-white/10.",
+    "cards": "Flat backgrounds, 1px subtle border, no shadow by default. Hover adds slight lift and border glow.",
+    "navigation": "Sticky crystal glass header. Must include visible links on desktop, not hidden behind hamburger. Trial countdown banner fixed above or integrated.",
+    "forms": "Use Shadcn customized components. High contrast inputs with focus:ring-2 focus:ring-emerald-500."
+  },
+  "layouts": {
+    "marketing_page": "Bento grids for features. Asymmetrical layouts for testimonials. Large generous spacing (p-12 to p-24). Never center-everything by default.",
+    "dashboard": "High density grid. Strict hierarchy. Left-aligned data. A dense 3-column layout with filters on the left, job list in center, and selected job details on the right.",
+    "grids": "Use Mode A (Tetris Grid) for marketing page features. Use Mode B (High Density Grid) for the job dashboard with seamless h-full stretches."
+  },
+  "motion": {
+    "guidelines": "Hover states on all interactive elements. Click/press states (scale-95). Smooth entrance animations using Framer Motion (staggered fade-up for job lists). Trial countdown timer must tick without jarring layout shifts."
+  },
+  "accessibility": {
+    "guidelines": "Ensure minimum 4.5:1 contrast for text. All interactive elements MUST include data-testid attributes (kebab-case, role-based). Add aria-hidden to decorative icons. Support prefers-reduced-motion."
+  },
+  "media": {
+    "icons": "Use @phosphor-icons/react for duotone/premium look on marketing pages, and lucide-react for dashboard density. Never use AI emojis.",
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1758270705290-62b6294dd044?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBjb2xsZWdlJTIwc3R1ZGVudHMlMjBsYXB0b3B8ZW58MHx8fHwxNzgzODcwNDM0fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Hero Section / Testimonials",
+        "description": "Diverse group of students gathered around laptop - represents the target audience of freshers and students."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1703745006226-98d4b948dc41?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZyUyMGluZGlhfGVufDB8fHx8MTc4Mzg3MDQzNHww&ixlib=rb-4.1.0&q=85",
+        "category": "Company Insights / Job Detail",
+        "description": "Modern office building - represents premium off-campus drives and corporate jobs."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1698047682091-782b1e5c6536?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBpbnRlcnZpZXclMjBzbWlsaW5nfGVufDB8fHx8MTc4Mzg3MDQzNHww&ixlib=rb-4.1.0&q=85",
+        "category": "AI Interview Prep / Success",
+        "description": "Woman shaking hands - represents successful interview completion."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1738168504623-c52c9deb24c8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwaW50ZXJmYWNlJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzgzODcwNDQ0fDA&ixlib=rb-4.1.0&q=85",
+        "category": "AI Resume Analysis Background",
+        "description": "Green abstract wave - represents the AI engine processing the resume."
+      }
+    ]
+  },
+  "libraries": {
+    "3d_and_charts": "Use Recharts for any data visualization (e.g. resume score match). Framer motion for general animations.",
+    "tools": ["framer-motion", "@phosphor-icons/react", "lucide-react", "sonner"]
+  },
+  "instructions_to_main_agent": [
+    "Generate standard Javascript/JSX files (.js or .jsx), not TypeScript (.tsx), as requested.",
+    "Install required dependencies: yarn add framer-motion @phosphor-icons/react clsx tailwind-merge sonner recharts",
+    "Ensure standard Shadcn UI components are installed and heavily customized as per the dark theme guidelines.",
+    "Do not center align the app container (.App { text-align: center; } is banned).",
+    "Use sonner for toast notifications.",
+    "Implement the 24h countdown banner as a sticky top element with high-contrast amber warning colors to drive urgency.",
+    "Build a robust 3-column layout for the dashboard (Filters -> Job List -> Detail View).",
+    "The pricing page should use dark slate cards with the ₹29/month plan highlighted clearly with Emerald accents.",
+    "Always apply 'data-testid' to interactive elements."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not converge toward generic outputs. Avoid 'AI slop' aesthetics (e.g., standard purple gradients).",
+    "Use dark colors independently without simple gradients.",
+    "Create depth through layered design elements with z-index hierarchy and glassmorphism (backdrop-blur-xl).",
+    "Never apply universal transition (transition: all). Target specific properties like transform and opacity.",
+    "Use 2-3x more spacing than feels comfortable to prevent a cramped look.",
+    "Add micro-animations for hover, click, and entrance.",
+    "Never use AI assistant emojis (🤖, 🧠, etc.) as icons; use proper icon libraries.",
+    "Do not use complete transparent background in header, overlays, or any surface that has content under it."
+  ]
+}

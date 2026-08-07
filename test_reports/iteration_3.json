@@ -1,0 +1,33 @@
+{
+  "summary": "Tested Iteration 3: OTP login (mock/dev), aspirant+scout roles, profile PATCH endpoints, community posts (CRUD+like+comment), scout public profile, opportunities RBAC. All 19 backend pytest cases pass (100%). All frontend flows work — register role picker, OTP dev banner, community feed + create + like + detail, aspirant + scout profile save, scout dashboard and role-based navbar. One redirect bug found: scout register navigates to /scout/onboarding which does not exist.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Register.jsx (scout success flow)", "issue": "After scout registers, Register.jsx does navigate('/scout/onboarding'). No such route exists. It matches the '/scout/:userId' pattern (ScoutProfile), which then calls GET /api/scouts/onboarding → 404 and renders 'Scout not found'. Users get a broken landing page immediately after signup.", "selector": "Register.jsx line ~25 navigate(role==='scout' ? '/scout/onboarding' : '/dashboard')", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_iteration3.py", "/app/test_reports/pytest/iter3.xml"],
+  "action_items": [
+    "Fix scout post-register navigation in Register.jsx: change navigate('/scout/onboarding') to navigate('/profile') (or navigate('/scout-dashboard')). Currently scouts land on a 'Scout not found' page right after signup."
+  ],
+  "critical_code_review_comments": [
+    "server.py grew to ~1130 lines (previous iteration flagged this) — now clearly beyond 700-line threshold. Split into routers: auth.py, otp.py, profile.py, posts.py, opportunities.py, promo.py, admin.py.",
+    "Profile update endpoints (/profile/aspirant, /profile/scout) skip empty lists ('v != []'), so passing an empty list to *clear* skills / hiring_for is silently ignored — users cannot remove all chips. Consider using a sentinel or accepting empty lists explicitly.",
+    "OTP send: attempts counter is only incremented on wrong OTP, but expiring/deleting the OTP doc after 5 attempts is not enforced (only 429 returned). Consider deleting the OTP record after max attempts to force a resend.",
+    "OTP verify: newly created user via phone has no 'password_hash' field; that user cannot ever log in via /auth/login. Acceptable if by design, but note there is no 'set password later' flow.",
+    "GET /scouts endpoint returns full user docs without pagination — fine for now, but no cursor for 100+ scouts.",
+    "Post delete cascades comments (good), but likes list is stored inline on the post — if likes grow large, this becomes an unbounded document. Consider a separate likes collection.",
+    "No length/content sanitization on post body/comment body beyond max length — HTML/script injection is possible if a client renders body as HTML. Frontend uses whitespace-pre-wrap so OK today, but note the risk.",
+    "CORS still uses os.environ.get('CORS_ORIGINS', '*').split(',') fallback — with allow_credentials=True, wildcard origin is invalid per CORS spec; browsers will reject cookies. Ensure CORS_ORIGINS env var is set explicitly in prod."
+  ],
+  "updated_files": ["/app/backend/tests/test_iteration3.py (new)"],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "admin@joblane.in / admin123. Fresh users created via /api/auth/register (aspirant + scout) and via OTP flow. Any 10-digit phone works for OTP; dev_otp returned in response.",
+  "seed_data_creation": "Auto-seeded admin + 3 promo codes on startup. Opportunities collection starts empty as required. Test-created 1 scout opportunity + several community posts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Only outstanding issue is a 1-line fix in Register.jsx (bad post-signup route for scout). Backend is 100% clean. Community, profile, OTP, roles all work end-to-end. After fix, spot-check /scout-dashboard reachability post-signup.",
+  "rca_of_the_issue": "Bug: Register.jsx (line ~25) `navigate(role === 'scout' ? '/scout/onboarding' : '/dashboard')`. There is no '/scout/onboarding' Route in App.js. The dynamic '/scout/:userId' route greedily matches, so ScoutProfile mounts with userId='onboarding', calls GET /api/scouts/onboarding → 404 → renders 'Scout not found'. Fix: change target to '/profile' (to complete company profile) or '/scout-dashboard'."
+}
